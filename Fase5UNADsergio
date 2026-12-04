@@ -1,0 +1,34 @@
+#Nombre: Sergio Alonso Ortiz
+#Grupo: 213022_1101
+#Programa: Ingenieria de Sistemas
+
+
+
+# 1. Matriz de inventario (al menos 5 artículos)
+# Formato: [Código, Nombre, Stock actual, Stock mínimo requerido]
+inventario = [
+    ["A001", "Teclado Mecánico", 12, 15],
+    ["A002", "Mouse Inalámbrico", 25, 20],
+    ["A003", "Monitor 24 pulgadas", 5, 10],
+    ["A004", "Cable HDMI", 30, 30],
+    ["A005", "Audífonos Bluetooth", 8, 12]
+]
+
+# 2. Módulo (función) para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+    else:
+        return 0
+
+# 3. Procesamiento y salida de resultados
+print("--- REPORTE DE REABASTECIMIENTO ---")
+for articulo in inventario:
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+    
+    # Llamamos a la función para obtener la cantidad exacta
+    cantidad_a_pedir = calcular_pedido(stock_actual, stock_minimo)
+    
+    print(f"Artículo: {nombre} | Cantidad a pedir: {cantidad_a_pedir}")
